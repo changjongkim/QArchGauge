@@ -1,0 +1,21 @@
+{
+  "name": "molecular_chain_4q_surrogate",
+  "description": "Four-qubit Pauli Hamiltonian of a molecular chain.",
+  "n_qubits": 4,
+  "terms": [
+    {"pauli": "IIII", "coefficient": -0.81},
+    {"pauli": "ZIII", "coefficient": 0.18},
+    {"pauli": "IZII", "coefficient": -0.22},
+    {"pauli": "IIZI", "coefficient": 0.16},
+    {"pauli": "IIIZ", "coefficient": -0.14},
+    {"pauli": "ZZII", "coefficient": 0.07},
+    {"pauli": "IZZI", "coefficient": 0.05},
+    {"pauli": "IIZZ", "coefficient": 0.06},
+    {"pauli": "XXII", "coefficient": 0.045},
+    {"pauli": "IXXI", "coefficient": 0.04},
+    {"pauli": "IIXX", "coefficient": 0.035},
+    {"pauli": "YYII", "coefficient": 0.03},
+    {"pauli": "IYYI", "coefficient": 0.028},
+    {"pauli": "IIYY", "coefficient": 0.025}
+  ]
+}

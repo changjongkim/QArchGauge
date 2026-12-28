@@ -1,0 +1,8 @@
+cupy-cuda12x==13.6.0
+cuquantum-python-cu12==26.1.0
+custatevec-cu12==1.12.0
+mpi4py==4.1.1
+scikit-learn==1.9.0
+pillow==12.1.1
+torch==2.12.1
+torchvision==0.27.1
