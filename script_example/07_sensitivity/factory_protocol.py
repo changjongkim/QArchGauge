@@ -10,6 +10,7 @@ from resource_model import RESOURCE_NAMES, deadline_ratio, physical_space
 SHOTS = 10000
 ROUND_SEC = 0.4e-6
 SMALL_PROTOCOL = {"t_state_sec": 30.0 * ROUND_SEC, "factory_qubits": 2070, "output_error": 1.9e-11}
+LARGE_PROTOCOL = {"t_state_sec": 82.5 * ROUND_SEC, "factory_qubits": 30700, "output_error": 2.7e-12}
 
 
 def variants(estimate):
@@ -17,6 +18,7 @@ def variants(estimate):
     return {
         "composite": {},
         "2070 qubits, 30 rounds": SMALL_PROTOCOL,
+        "30700 qubits, 82.5 rounds": LARGE_PROTOCOL,
         "QDK two rounds": {
             "t_state_sec": qdk_time,
             "factory_qubits": float(estimate["factory_qubits"]),
