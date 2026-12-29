@@ -45,6 +45,14 @@ def main():
     serial = [float(row["one_factor_to_joint_runtime"]) for row in disagreements if row["overlap_rho"] == "1.0"]
     print("overlap 1.0: median {:.3f}, maximum {:.3f}, faster in {} of {}".format(
         statistics.median(serial), max(serial), sum(ratio < 1 - 1.0e-9 for ratio in serial), len(serial)))
+    for overlap in ("0.0", "0.5", "1.0", None):
+        group = [row for row in ranked if overlap in (None, row["overlap_rho"])]
+        print("deadline met after the first target is removed, overlap {}: one-factor {}, joint {} of {}".format(
+            overlap or "all",
+            sum(row["one_factor_meets_deadline"] == "1" for row in group),
+            sum(row["joint_meets_deadline"] == "1" for row in group),
+            len(group),
+        ))
     changed = sum(row["tie_free_first_100x"] != row["tie_free_first_10x"] for row in ranked)
     print("first target changes with a 100x probe: {}".format(changed))
     records.write_rows("08_ranking_sweep/summary.csv", summary)

@@ -1,3 +1,4 @@
+import math
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 
@@ -61,6 +62,8 @@ def rank_case(case):
         "isolated_gain_of_joint_successor": ranking["gain"][joint],
         "one_factor_to_joint_runtime": runtime(case, {first: 10.0, one_factor: 10.0})
         / runtime(case, {first: 10.0, joint: 10.0}),
+        "one_factor_meets_deadline": int(runtime(case, {first: math.inf, one_factor: 10.0}) < case.deadline_sec),
+        "joint_meets_deadline": int(runtime(case, {first: math.inf, joint: 10.0}) < case.deadline_sec),
     }
     for probe in PROBES:
         tie_free = rank(case, probe, form=rounded)
